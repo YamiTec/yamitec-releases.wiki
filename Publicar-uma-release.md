@@ -40,6 +40,12 @@ Variações do `lancar-release.bat`:
 
 O script **para antes de fazer qualquer coisa** quando: as versões dos arquivos divergem; a tag já existe (aqui ou no GitHub); há mudança não commitada; ou há commits locais que ainda não estão no GitHub. A mensagem diz o que fazer.
 
+## Opção local, sem GitHub Actions
+
+`release-local.bat` chama `windows/scripts/release-local.mjs`: compila o Windows nesta máquina e o Linux no WSL2 (distro Ubuntu, via `windows/scripts/build-linux-wsl.sh`), passa o Defender nos instaladores e publica com `gh` em `YamiTec/yamitec-releases`, junto com as releases rolantes `*-latest`. Aceita `--dry` e `windows` ou `linux`.
+
+Ele para quando há mudança não commitada em arquivo versionado, commits locais fora do GitHub, versões divergentes ou uma release que já existe. Compila o commit atual (`git archive`), e o `sudo apt-get` do WSL pode pedir senha se faltar algum pacote.
+
 ## Antes de lançar (checklist de versão nova)
 
 - [ ] `CHANGELOG.md`: seção da versão.
@@ -55,7 +61,7 @@ O workflow compara a tag com `tauri.conf.json`, `package.json` e `Cargo.toml` e 
 
 ## Como o app se atualiza
 
-- Em Configurações → Geral → Atualizações (ou na pergunta da ilha), o usuário permite a checagem. Depois disso o Yami consulta `api.github.com/repos/YamiTec/yamitec-yami/releases` ao abrir e a cada 6 horas.
+- Em Configurações → Geral → Atualizações (ou na pergunta da ilha), o usuário permite a checagem. Depois disso o Yami consulta `api.github.com/repos/YamiTec/yamitec-releases/releases` ao abrir e a cada 6 horas.
 - Só considera tags `windows-v*` (Windows) ou `linux-v*` (Linux). As tags rolantes `*-latest` são ignoradas.
 - **Windows** (instalado pelo `setup.exe` ou `.msi`): baixa o instalador da própria release, confere o SHA-256 publicado pelo GitHub e roda. O app fecha, o instalador atualiza por cima e reabre. As configurações em `%LOCALAPPDATA%\Yami` não são tocadas.
 - **Linux** e o `yami.exe` solto: mostram a página da release; atualiza-se do mesmo jeito que se instalou.
@@ -74,5 +80,6 @@ O workflow compara a tag com `tauri.conf.json`, `package.json` e `Cargo.toml` e 
 ## Arquivos envolvidos
 
 - `lancar-release.bat` (ao lado do `publicar-yami.bat`) chama `windows/scripts/release.mjs`.
+- `release-local.bat` chama `windows/scripts/release-local.mjs` e `windows/scripts/build-linux-wsl.sh`.
 - `windows/scripts/pack.mjs` copia os pacotes do Tauri para `windows/release/` com os nomes publicados (o atualizador procura exatamente esses nomes).
 - `.github/workflows/windows.yml` e `linux.yml`.

@@ -11,6 +11,7 @@ O **Yami** é um assistente de voz com um astronauta que vive na ilha do topo da
 | O formato dos arquivos de cenário | [Cenários](Cenarios) |
 | O formato dos arquivos de roupa | [Roupas](Roupas) |
 | O formato dos arquivos de HUD | [HUDs](HUDs) |
+| Instalar ou criar pacotes de habilidades | [Pacotes de habilidades](Pacotes-de-Habilidades) |
 | Entender câmera, rostos e privacidade | [Segurança e privacidade](Seguranca-e-Privacidade) |
 | Mexer no código | [Arquitetura](Arquitetura) |
 | Testar no Windows | [Roteiro de teste](Roteiro-de-teste) |

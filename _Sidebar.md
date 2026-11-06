@@ -6,6 +6,7 @@
   - [Cenários](Cenarios)
   - [Roupas](Roupas)
   - [HUDs](HUDs)
+- [Pacotes de habilidades](Pacotes-de-Habilidades)
 - [Segurança e privacidade](Seguranca-e-Privacidade)
 - [Arquitetura](Arquitetura)
 - [Roteiro de teste](Roteiro-de-teste)

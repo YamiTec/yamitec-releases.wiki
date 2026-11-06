@@ -2,7 +2,7 @@
 
 Documentação das funções acrescentadas ao fork Yami (Tauri 2, Windows e Linux) sobre o Coucou. Cada seção diz **o que faz**, **como usar**, **onde está o código** e **o que ainda precisa de confirmação no Windows**.
 
-> Estado da verificação: o TypeScript passa em `npx tsc --noEmit -p .` e em `npm test` (522 testes). Os trechos de Rust puros (sem Tauri) têm testes e passam. **O Rust completo não foi compilado no ambiente em nuvem**: rode `cargo check` / `cargo test` em `windows/src-tauri` no Windows antes de publicar. A parte que depende de câmera, WebView2, tela cheia ou do computador real só pode ser confirmada rodando o app (`rodar-yami.bat`).
+> Estado da verificação (0.5.12, no Windows): `npx tsc --noEmit -p .` passa, `npm test` passa (531 testes) e `cargo test` passa (682 + 30 testes, 5 ignorados). A parte que depende de câmera, WebView2, tela cheia ou do computador real só se confirma rodando o app (`rodar-yami.bat`); veja o [roteiro de teste](Roteiro-de-teste).
 
 
 ## 1. Contas de e-mail: SMTP, IMAP e POP3
@@ -47,6 +47,8 @@ Documentação das funções acrescentadas ao fork Yami (Tauri 2, Windows e Linu
 **YouTube.** "Quero ver o último vídeo do Winderson Nunes" abre o vídeo **dentro da ilha**. Botões em ícones: abrir no navegador, **destacar** (janela flutuante sempre no topo, arrastável pela barra), tela cheia e fechar. Falar "abre no navegador" / "destaca" / "tela cheia" / "fecha" também funciona.
 - Se o YouTube recusar o embed (erro 153) ou o vídeo ficar parado 6 s, aparece a miniatura com os botões de destacar e navegador.
 - **Argumentos do WebView2** foram alterados em todas as janelas para evitar congelamento de vídeo em janela transparente: `--disable-features=…,CalculateNativeWinOcclusion --disable-renderer-backgrounding --disable-background-timer-throttling --disable-backgrounding-occluded-windows` (em `BROWSER_ARGS`, `tauri.conf.json` e `tauri.linux.conf.json`, que devem ser **idênticos**).
+
+**Pilha de notificações e prévias.** Uma nova mensagem ou prévia não derruba o que está na tela: o item em foco continua grande e os demais ficam numa faixa de miniaturas (até 20 itens). Clique numa miniatura para colocá-la em foco e use o X para dispensá-la. Código da pilha: `src/core/layout.ts`, `src/views/views.ts`, `src/views/media.css`, `src/island/island.ts` e `src-tauri/src/media.rs`.
 
 **Código.** `src-tauri/src/media.rs`, `src/views/media.{ts,css}`, `src/player/main.ts` + `player.html`, `src/island/voicenote.ts`, CSP em `tauri.conf.json` (`frame-src` do YouTube, `img-src` de `i.ytimg.com`), permissão `core:window:allow-start-dragging`.
 
@@ -133,7 +135,10 @@ Senhas de e-mail ficam no cofre de credenciais do sistema.
 - Reconhecimento de pets por pelagem é aproximado; reconhecimento de rosto não tem prova de vida.
 - A câmera fica ligada enquanto o bloqueio ou as boas-vindas estiverem ligados.
 - O YouTube pode recusar o embed em alguns vídeos; o travamento depende do WebView2 (mitigado pelos novos argumentos).
+- "Use o computador para…" e "abra X e faça Y" consultam as habilidades antes de mexer na tela (o "abra X" sozinho só abre o app; "use o navegador" não consulta): se uma ação combinar, ela roda após a confirmação do comando exato; assuntos especializados sem habilidade (banco de dados, SQL, DBeaver, produção, deploy) recebem "Não tenho essa habilidade"; o resto segue pela tela.
+- Enquanto controla o computador, a ilha fica aberta com a prévia, o passo atual e o botão Cancelar até terminar ou ser cancelada; qualquer pedido por voz ou chat recebe "Estou ocupado executando…", e "cancelar" interrompe sem esperar o modelo. Um clique do modelo embaixo da ilha aberta cai na ilha.
 - Controle do computador pela tela cheia depende de `WDA_EXCLUDEFROMCAPTURE` (Windows 10 2004+) e de os cliques atravessarem a janela; não testado em vídeo real.
+- Pilha de prévias: a oferta de tocar por voz (`offering_play`) só vê o item em foco; a tela cheia não mostra a faixa de miniaturas; um vídeo que volta do fundo recomeça do zero; `show_image` com o player destacado o interrompe; o item em foco fica até ser fechado.
 - `windows/public/eyecam` acrescenta cerca de 13 MB ao repositório.
 - Chaves de i18n, `CHANGELOG.md` e `whats-new.json` seguem as regras de release do `CLAUDE.md`; esta documentação não faz um release.
 

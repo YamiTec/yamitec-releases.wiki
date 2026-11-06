@@ -26,6 +26,9 @@ cargo test
 9. **Tela cheia**: diga "tela cheia", "o modo tela cheia" e "sair do modo tela cheia": todas funcionam e **nenhuma pede chave do Claude**. A nave chega; foto e vídeo aparecem como holograma (um só som); o vídeo não trava; um novo comando some com a foto.
 10. **Operar o computador pela tela cheia**: "abre o bloco de notas e escreve olá": a tela ao vivo aparece, os cliques chegam aos programas.
 11. **Personalizar**: Configurações → Ilha → Personalizar. Crie um cenário a partir de um modelo, salve, escolha em *Cenário da tela cheia* e abra a tela cheia. Repita com uma roupa (guarda-roupa) e um HUD. Solte um `.json` na pasta e use **Recarregar**.
+12. **Pilha de prévias**: com um vídeo ou foto aberto, receba outras mensagens: o item em foco continua e os novos entram na faixa. Clique numa miniatura para trocar o foco e dispense com o X. Confira também a tela de avisos.
+13. **Página Skills**: Configurações → Skills. Crie um pacote, edite, importe um arquivo e uma pasta. Tente criar com um `id` que já existe (deve recusar) e confira que os embutidos não podem ser alterados.
+14. **Ilha durante o trabalho**: peça algo que demore: a ilha fica aberta na voz com a prévia e o texto até terminar ou você cancelar, mesmo com o mouse fora.
 
 ## Se algo falhar
 

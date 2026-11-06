@@ -5,6 +5,7 @@ A mesma prévia usada para a foto que o Yami vê e para vídeos do YouTube mostr
 - **WhatsApp:** foto, figurinha, link e reação recebidos. Aparece na ilha ou, em tela cheia, como holograma.
 - **Cartões:** o que não tem imagem própria (reação, link) vira um cartão desenhado pelo Yami (`media::show_card`).
 - Um vídeo em reprodução nunca é derrubado por um aviso; modo silêncio e "não perturbe" das mensagens são respeitados.
+- Várias prévias se empilham numa faixa de miniaturas na ilha (até 20): o item em foco continua e os outros esperam sua vez. A tela cheia não mostra a faixa.
 - A foto ou figurinha é baixada para a memória só para a prévia (GOWA `GET /message/{id}/download`) e descartada. Vídeos e áudios continuam só com rótulo.
 - O webhook do GOWA agora também assina `message.reaction`.
 
